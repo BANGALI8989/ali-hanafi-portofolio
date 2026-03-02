@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Ali Hanafi · Portfolio Pita Cukai</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fb;
+      color: #1e2f40;
+      line-height: 1.5;
+    }
+
+    /* header profesional deep blue */
+    .page-header {
+      background: linear-gradient(145deg, #003153 0%, #0b4b6b 100%);
+      padding: 2.8rem 2rem 5rem 2rem;
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+      margin-bottom: -2rem;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .name-title h1 {
+      font-size: 3.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .profession-badge {
+      background-color: #f2b841;
+      color: #003153;
+      padding: 0.4rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: inline-block;
+      margin-top: 0.8rem;
+      box-shadow: 0 8px 16px rgba(0,20,30,0.3);
+    }
+
+    .contact-panel {
+      background: white;
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem 0.5rem 2rem;
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+      box-shadow: 0 20px 30px -8px rgba(0,30,40,0.3);
+      color: #153e5a;
+      font-weight: 600;
+    }
+
+    .contact-panel i {
+      color: #0b6e8f;
+      width: 1.8rem;
+      font-size: 1.3rem;
+    }
+
+    .contact-panel .divider {
+      width: 2px;
+      height: 32px;
+      background: #cbd7e6;
+    }
+
+    /* container utama */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 3rem auto;
+      padding: 0 2rem;
+    }
+
+    /* kartu profil (tentang saya) */
+    .about-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 15px 30px -12px rgba(0,40,60,0.2);
+      border-left: 8px solid #0b6e8f;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0b4b6b;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      color: #254e6b;
+      max-width: 650px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .chip {
+      background: #e2f0f5;
+      color: #004466;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #9fc8dd;
+    }
+
+    /* grid dua kolom profesional */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* kartu putih konsisten */
+    .white-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 12px 28px -12px rgba(1, 48, 77, 0.2);
+      transition: 0.2s;
+      border: 1px solid rgba(11, 110, 143, 0.2);
+    }
+
+    .white-card:hover {
+      box-shadow: 0 20px 35px -14px #0b4b6b40;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 2px solid #e0f0f8;
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-title i {
+      font-size: 2.2rem;
+      color: #0b6e8f;
+      background: #e2f0f5;
+      padding: 0.7rem;
+      border-radius: 18px;
+    }
+
+    .card-title h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #003153;
+    }
+
+    /* item pengalaman */
+    .exp-item {
+      margin-bottom: 2rem;
+      border-left: 4px solid #0b6e8f;
+      padding-left: 1.2rem;
+    }
+
+    .exp-period {
+      background: #e1eef6;
+      color: #035a7a;
+      font-weight: 700;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-company {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #10364b;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      color: #366f8b;
+      margin-top: 0.2rem;
+    }
+
+    .exp-role i {
+      color: #0b6e8f;
+      width: 1.5rem;
+    }
+
+    /* skill chips */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-item {
+      background: #eff7fa;
+      color: #004466;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #b5d5e7;
+    }
+
+    .skill-item i {
+      margin-right: 6px;
+      color: #0083b0;
+    }
+
+    .soft-skill-list {
+      list-style: none;
+    }
+
+    .soft-skill-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .soft-skill-list li i {
+      color: #0b6e8f;
+      width: 2rem;
+      font-size: 1.4rem;
+    }
+
+    /* pendidikan card kecil */
+    .edu-container {
+      background: #f2f9ff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .edu-icon {
+      background: #003153;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .edu-detail .school {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #002d4c;
+    }
+
+    /* baris terbaru jabatan */
+    .highlight-bar {
+      background: white;
+      border-radius: 60px;
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid #0b6e8f;
+      box-shadow: 0 6px 0 #034b66;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .highlight-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #035576;
+    }
+
+    .highlight-position {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: #e3f2fa;
+      padding: 0.3rem 1.5rem;
+      border-radius: 40px;
+      color: #003153;
+    }
+
+    /* alamat - REVISI sesuai instruksi terbaru: desa muneng, pilangkenceng, madiun */
+    .address-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 2px dashed #b3d9ec;
+      color: #1f4b64;
+      font-weight: 500;
+    }
+
+    /* footer kecil tanpa merek */
+    .footer-note {
+      background: #e1f0f8;
+      padding: 1.2rem;
+      text-align: center;
+      border-radius: 40px 40px 0 0;
+      color: #00385c;
+      font-weight: 600;
+      border: 2px solid white;
+      margin-top: 2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 750px) {
+      .header-container {
+        flex-direction: column;
+        align-items: start;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .contact-panel {
+        flex-direction: column;
+        align-items: start;
+        border-radius: 40px;
+      }
+      .divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- header profesional -->
+  <header class="page-header">
+    <div class="header-container">
+      <div class="name-title">
+        <h1>MUHAMMAD ALI HANAFI</h1>
+        <div class="profession-badge">
+          <i class="fas fa-certificate" style="margin-right: 8px;"></i>Profesional Administrasi Pita Cukai
+        </div>
+      </div>
+      <div class="contact-panel">
+        <span><i class="fas fa-phone-alt"></i> +62 821-3235-3956</span>
+        <span class="divider"></span>
+        <span><i class="fas fa-envelope"></i> M.alihanafi89@gmail.com</span>
+        <span class="divider"></span>
+        <span><i class="fas fa-map-pin"></i> Madiun, Jatim</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TENTANG SAYA card -->
+    <div class="about-card">
+      <div class="about-text">
+        <h2><i class="fas fa-file-signature"></i> TENTANG SAYA</h2>
+        <p>Mahir dalam pengelolaan Administrasi Pita Cukai · Menguasai prosedur dan peraturan terkait Pita Cukai · Berpengalaman dalam komunikasi dengan Instansi terkait Pita Cukai.</p>
+      </div>
+      <div class="chip-group">
+        <span class="chip"><i class="fas fa-stamp"></i> Pita Cukai</span>
+        <span class="chip"><i class="fas fa-binoculars"></i> Detail oriented</span>
+        <span class="chip"><i class="fas fa-building"></i> Relasi instansi</span>
+      </div>
+    </div>
+
+    <!-- GRID 2 KOLOM : PENGALAMAN (kiri) dan (kanan) KEAHLIAN+LAINNYA -->
+    <div class="two-col">
+      <!-- kolom kiri : pengalaman kerja sesuai revisi: PR JAGAD KELIR 2024 Manager Operasional -->
+      <div class="white-card">
+        <div class="card-title">
+          <i class="fas fa-briefcase"></i>
+          <h3>PENGALAMAN KERJA</h3>
+        </div>
+
+        <!-- PR JAGAD KELIR 2024 Manager Operasional -->
+        <div class="exp-item">
+          <span class="exp-period"><i class="far fa-calendar-alt"></i> 2024</span>
+          <div class="exp-company">PR JAGAD KELIR</div>
+          <div class="exp-role"><i class="fas fa-user-tie"></i> Manager Operasional</div>
+        </div>
+
+        <!-- PT WEN 2023 (sesuai CV) -->
+        <div class="exp-item">
+          <span class="exp-period"><i class="far fa-calendar-alt"></i> 2023</span>
+          <div class="exp-company">PT WEN (SUBCON SMELTER GRESIK)</div>
+          <div class="exp-role"><i class="fas fa-user-tag"></i> Staff HRD PR JAGAD KELIR</div>
+          <div style="margin-top: 0.4rem; background:#eef5f9; padding:0.3rem 1rem; border-radius: 30px; display: inline-block; font-weight:500;"><i class="fas fa-arrow-right"></i> Manager Operasional & Administrasi Cukai</div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-period"><i class="far fa-calendar-alt"></i> 2023</span>
+          <div class="exp-company">PT GENDHIS (PURWOKERTO)</div>
+          <div class="exp-role"><i class="fas fa-user-tie"></i> Manager Operasional</div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-period"><i class="far fa-calendar-alt"></i> 2019–2022</span>
+          <div class="exp-company">PT MIKALINDO BAKTI CEMERLANG</div>
+          <div class="exp-role"><i class="fas fa-globe"></i> Staff Ekspor-Impor</div>
+          <div style="margin-top:0.3rem;"><i class="fas fa-building" style="color:#0b6e8f;"></i> PT MITRA BAKTI CEMERLANG – Manager Operasional</div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-period"><i class="far fa-calendar-alt"></i> 2015–2018</span>
+          <div class="exp-company">PT BATARA ELOK SEJAHTERA</div>
+          <div class="exp-role"><i class="fas fa-clipboard-check"></i> Quality Control (QC)</div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-period"><i class="far fa-calendar-alt"></i> 2011–2015</span>
+          <div class="exp-company">PT INDAL STEEL PIPE</div>
+          <div class="exp-role"><i class="fas fa-clipboard-check"></i> Quality Control (QC)</div>
+        </div>
+      </div>
+
+      <!-- kolom kanan (Pendidikan, Keahlian, Keahlian Lain) -->
+      <div>
+        <!-- Pendidikan -->
+        <div class="white-card" style="margin-bottom:2rem;">
+          <div class="card-title">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>PENDIDIKAN</h3>
+          </div>
+          <div class="edu-container">
+            <div class="edu-icon"><i class="fas fa-school"></i></div>
+            <div class="edu-detail">
+              <div class="school">SMA NEGERI 1 SIDAYU</div>
+              <div style="color: #0b6e8f; font-weight:600;">Jurusan IPS · 2005-2008</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keahlian (hard skills) -->
+        <div class="white-card" style="margin-bottom:2rem;">
+          <div class="card-title">
+            <i class="fas fa-cogs"></i>
+            <h3>KEAHLIAN</h3>
+          </div>
+          <div class="skill-list">
+            <span class="skill-item"><i class="fas fa-file-word"></i> Microsoft Office</span>
+            <span class="skill-item"><i class="fas fa-folder"></i> Filling Dokumen</span>
+            <span class="skill-item"><i class="fas fa-ticket-alt"></i> Administrasi Pita Cukai</span>
+            <span class="skill-item"><i class="fas fa-cash-register"></i> Pembelian Pita Cukai</span>
+            <span class="skill-item"><i class="fas fa-calendar-alt"></i> Pemesanan Pita Cukai</span>
+          </div>
+        </div>
+
+        <!-- Keahlian Lainnya (soft skill) -->
+        <div class="white-card">
+          <div class="card-title">
+            <i class="fas fa-lightbulb"></i>
+            <h3>KEAHLIAN LAINNYA</h3>
+          </div>
+          <ul class="soft-skill-list">
+            <li><i class="fas fa-chart-pie"></i> Menganalisis informasi teknis yang kompleks</li>
+            <li><i class="fas fa-search"></i> Berorientasi pada detail</li>
+            <li><i class="fas fa-puzzle-piece"></i> Kemampuan pemecahan masalah yang tinggi</li>
+            <li><i class="fas fa-handshake"></i> Mudah membangun relasi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- highlight posisi terbaru: Manager Operasional PR JAGAD KELIR 2024 -->
+    <div class="highlight-bar">
+      <span class="highlight-label"><i class="fas fa-id-card"></i> POSISI TERBARU</span>
+      <span class="highlight-position"><i class="fas fa-badge-check"></i> Manager Operasional</span>
+      <span style="background:#d4e7f2; padding:0.3rem 1.2rem; border-radius:50px;"><i class="fas fa-location-dot"></i> PR JAGAD KELIR (2024)</span>
+    </div>
+
+    <!-- alamat lengkap REVISI: Desa Muneng RT 008 RW 003 Pilangkenceng, Kabupaten Madiun -->
+    <div class="address-row">
+      <i class="fas fa-map-marker-alt" style="color:#0b6e8f; margin-right: 0.8rem;"></i> 
+      Desa Muneng RT 008 RW 003, Pilangkenceng, Kabupaten Madiun
+    </div>
+
+    <!-- footer kecil -->
+    <div class="footer-note">
+      <i class="fas fa-file-contract" style="margin-right: 10px;"></i> 
+      MUHAMMAD ALI HANAFI — Administrasi Pita Cukai & Operasional 
+      <i class="fas fa-check-circle" style="margin-left: 10px; color: #00385c;"></i>
+    </div>
+  </main>
+</body>
+</html>
